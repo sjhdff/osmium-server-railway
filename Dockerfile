@@ -3,7 +3,7 @@
 FROM node:24-bookworm-slim AS deps
 WORKDIR /app
 COPY package.json ./
-RUN --mount=type=cache,target=/root/.npm npm install --omit=dev --ignore-scripts
+RUN npm install --omit=dev --ignore-scripts
 
 FROM node:24-bookworm-slim
 WORKDIR /app
